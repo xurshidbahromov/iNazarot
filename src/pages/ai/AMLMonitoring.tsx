@@ -55,6 +55,8 @@ import {
   centralBankRulesData,
   type AMLSignal
 } from '../../data/amlSignalsData';
+import { SpotlightCard, CountUp } from '../../components/reactbits';
+import { motion } from 'framer-motion';
 
 export default function AMLMonitoring() {
   const [activeSubTab, setActiveSubTab] = useState<'triage' | 'simulator' | 'rules' | 'eda' | 'models' | 'features'>('triage');
@@ -223,64 +225,76 @@ export default function AMLMonitoring() {
         </div>
       </div>
 
-      {/* 2. Top Metric Cards Grid */}
+      {/* 2. Top Metric Cards Grid (React Bits Spotlight Cards) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white/80 dark:bg-white/5 backdrop-blur-sm rounded-[20px] border-2 border-[#f1f2f4] dark:border-transparent shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] dark:shadow-[0_4px_20px_-4px_rgba(0,0,0,0.4)] p-4 flex items-center justify-between">
+        <SpotlightCard
+          spotlightColor="rgba(59, 130, 246, 0.16)"
+          className="bg-white/80 dark:bg-white/5 backdrop-blur-sm rounded-[20px] border-2 border-[#f1f2f4] dark:border-transparent shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] dark:shadow-[0_4px_20px_-4px_rgba(0,0,0,0.4)] p-4 flex items-center justify-between"
+        >
           <div>
             <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Jami Test Signallari</p>
             <div className="mt-1.5 text-2xl font-extrabold text-slate-900 dark:text-white font-mono">
-              {amlTelemetryStats.totalSignals.toLocaleString()}
+              <CountUp to={amlTelemetryStats.totalSignals} duration={1.2} />
             </div>
             <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">100% tahlil qilindi</p>
           </div>
           <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
             <Layers className="w-5 h-5" strokeWidth={1.8} />
           </div>
-        </div>
+        </SpotlightCard>
 
-        <div className="bg-white/80 dark:bg-white/5 backdrop-blur-sm rounded-[20px] border-2 border-[#f1f2f4] dark:border-transparent shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] dark:shadow-[0_4px_20px_-4px_rgba(0,0,0,0.4)] p-4 flex items-center justify-between">
+        <SpotlightCard
+          spotlightColor="rgba(244, 63, 94, 0.16)"
+          className="bg-white/80 dark:bg-white/5 backdrop-blur-sm rounded-[20px] border-2 border-[#f1f2f4] dark:border-transparent shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] dark:shadow-[0_4px_20px_-4px_rgba(0,0,0,0.4)] p-4 flex items-center justify-between"
+        >
           <div>
             <p className="text-[11px] font-bold text-rose-500 uppercase tracking-wider">Kritik Xavf (≥ 70%)</p>
             <div className="mt-1.5 text-2xl font-extrabold text-rose-600 dark:text-rose-400 font-mono">
-              {amlTelemetryStats.highRiskCount.toLocaleString()}
+              <CountUp to={amlTelemetryStats.highRiskCount} duration={1.3} />
             </div>
             <p className="text-[11px] text-rose-500/80 mt-0.5">Zudlik bilan eskalatsiya</p>
           </div>
           <div className="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center">
             <AlertTriangle className="w-5 h-5" strokeWidth={1.8} />
           </div>
-        </div>
+        </SpotlightCard>
 
-        <div className="bg-white/80 dark:bg-white/5 backdrop-blur-sm rounded-[20px] border-2 border-[#f1f2f4] dark:border-transparent shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] dark:shadow-[0_4px_20px_-4px_rgba(0,0,0,0.4)] p-4 flex items-center justify-between">
+        <SpotlightCard
+          spotlightColor="rgba(245, 158, 11, 0.16)"
+          className="bg-white/80 dark:bg-white/5 backdrop-blur-sm rounded-[20px] border-2 border-[#f1f2f4] dark:border-transparent shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] dark:shadow-[0_4px_20px_-4px_rgba(0,0,0,0.4)] p-4 flex items-center justify-between"
+        >
           <div>
             <p className="text-[11px] font-bold text-amber-500 uppercase tracking-wider">O'rta Xavf (35-70%)</p>
             <div className="mt-1.5 text-2xl font-extrabold text-amber-600 dark:text-amber-400 font-mono">
-              {amlTelemetryStats.medRiskCount.toLocaleString()}
+              <CountUp to={amlTelemetryStats.medRiskCount} duration={1.4} />
             </div>
             <p className="text-[11px] text-amber-500/80 mt-0.5">Qo'shimcha tekshiruv</p>
           </div>
           <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
             <Clock className="w-5 h-5" strokeWidth={1.8} />
           </div>
-        </div>
+        </SpotlightCard>
 
-        <div className="bg-white/80 dark:bg-white/5 backdrop-blur-sm rounded-[20px] border-2 border-[#f1f2f4] dark:border-transparent shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] dark:shadow-[0_4px_20px_-4px_rgba(0,0,0,0.4)] p-4 flex items-center justify-between">
+        <SpotlightCard
+          spotlightColor="rgba(16, 185, 129, 0.16)"
+          className="bg-white/80 dark:bg-white/5 backdrop-blur-sm rounded-[20px] border-2 border-[#f1f2f4] dark:border-transparent shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] dark:shadow-[0_4px_20px_-4px_rgba(0,0,0,0.4)] p-4 flex items-center justify-between"
+        >
           <div>
             <p className="text-[11px] font-bold text-emerald-500 uppercase tracking-wider">Past Xavf (Tozalangan)</p>
             <div className="mt-1.5 text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 font-mono">
-              {amlTelemetryStats.lowRiskCount.toLocaleString()}
+              <CountUp to={amlTelemetryStats.lowRiskCount} duration={1.5} />
             </div>
             <p className="text-[11px] text-emerald-500/80 mt-0.5">Soxta signal (False Alert)</p>
           </div>
           <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
             <CheckCircle2 className="w-5 h-5" strokeWidth={1.8} />
           </div>
-        </div>
+        </SpotlightCard>
       </div>
 
-      {/* 3. Sub-Navigation Tabs Bar (Glassy Segmented Bar) */}
+      {/* 3. Sub-Navigation Tabs Bar (Glassy Segmented Bar with Sliding Motion Pill) */}
       <div className="bg-white/80 dark:bg-white/5 backdrop-blur-sm p-1.5 rounded-[20px] border-2 border-[#f1f2f4] dark:border-transparent shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] dark:shadow-[0_4px_20px_-4px_rgba(0,0,0,0.4)]">
-        <nav className="flex items-center gap-1.5 overflow-x-auto custom-scrollbar">
+        <nav className="relative flex items-center gap-1.5 overflow-x-auto custom-scrollbar">
           {[
             { id: 'triage', label: 'Prioritetli Signallar & Tergov', icon: ShieldAlert },
             { id: 'simulator', label: 'AML Simulyator & ROI', icon: Sliders },
@@ -295,14 +309,21 @@ export default function AMLMonitoring() {
               <button
                 key={tab.id}
                 onClick={() => setActiveSubTab(tab.id as any)}
-                className={`whitespace-nowrap py-2 px-4 rounded-xl text-xs sm:text-[13px] font-bold transition-all duration-200 flex items-center gap-2 flex-shrink-0 ${
+                className={`relative whitespace-nowrap py-2 px-4 rounded-xl text-xs sm:text-[13px] font-bold transition-colors duration-200 flex items-center gap-2 flex-shrink-0 z-10 ${
                   isActive
-                    ? 'bg-white dark:bg-white/10 text-[#20c997] shadow-sm border border-slate-200 dark:border-transparent'
-                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-100/50 dark:hover:bg-white/5'
+                    ? 'text-[#20c997]'
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                 }`}
               >
+                {isActive && (
+                  <motion.div
+                    layoutId="activeAmlSubTab"
+                    className="absolute inset-0 bg-white dark:bg-white/10 rounded-xl shadow-sm border border-slate-200/80 dark:border-white/10 -z-10"
+                    transition={{ type: 'spring', stiffness: 450, damping: 35 }}
+                  />
+                )}
                 <Icon className={`w-4 h-4 ${isActive ? 'text-[#20c997]' : 'text-slate-400'}`} strokeWidth={1.8} />
-                {tab.label}
+                <span>{tab.label}</span>
               </button>
             );
           })}
